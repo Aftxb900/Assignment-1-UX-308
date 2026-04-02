@@ -4,30 +4,43 @@ export function handleInput(sInput) {
   return currentState(sInput);
 }
 
-export function clearInput(){
-  currentState = welcoming;  
+export function clearInput() {
+  currentState = welcoming;
 }
 
 function welcoming() {
   let aReturn = [];
-  currentState = reserving;
-  aReturn.push("Welcome to Rich's Acton Rapid Test.");
-  aReturn.push("Would you like to reserve a rapid test kit?");
+  currentState = ordering;
+
+  aReturn.push("Welcome to Fast Bites.");
+  aReturn.push("Our menu includes Burger and Pizza. What would you like?");
+
   return aReturn;
 }
 
-function reserving(sInput) {
+function ordering(sInput) {
   let aReturn = [];
-  currentState = welcoming
-  if (sInput.toLowerCase().startsWith('y')) {
-    aReturn.push(`Your rapid test is reserved`);
-    let d = new Date();
-    d.setMinutes(d.getMinutes() + 120);
-    aReturn.push(`Please pick it up at 123 Tidy St., Acton before ${d.toTimeString()}`);
-  } else {
-    aReturn.push("Thanks for trying our reservation system");
-    aReturn.push("Maybe next time");
+  let input = sInput.toLowerCase();
+
+  if (input.startsWith('b')) {
+    aReturn.push("You selected Burger.");
+    aReturn.push("What size would you like? Small or Large?");
   }
+  else if (input.startsWith('p')) {
+    aReturn.push("You selected Pizza.");
+    aReturn.push("What size would you like? Small or Large?");
+  }
+  else if (input.startsWith('s') || input.startsWith('l')) {
+    aReturn.push("Great choice.");
+    aReturn.push("Would you like to add toppings like cheese or bacon?");
+  }
+  else {
+    aReturn.push("Would you like to add a drink to your order?");
+    aReturn.push("Your fast food order is being prepared!");
+
+    // ✅ Reset ONLY when order is done
+    currentState = welcoming;
+  }
+
   return aReturn;
 }
-
